@@ -19,41 +19,23 @@ module apb_slave_mem#(
 	assign wr_en = apb.PWRITE && apb.PREADY && (current_state == ACCESS);
 	assign rd_en = (!apb.PWRITE)  && (current_state == SETUP);
 //FSM
-  //Combitional FSM
+  //Combinational FSM
 	always_comb begin
-		next_state = current_state;								//Defend Latch
-		unique case (current_state) 
-			IDLE: begin
-				if (apb.PSEL && !apb.PENABLE) 
-						next_state = SETUP;
-			end
-			SETUP: begin
-				if (apb.PENABLE) 
-					next_state = ACCESS;
-			end 
-			ACCESS: begin
-				if (apb.PREADY) begin
-					if (!apb.PENABLE && apb.PSEL) 	next_state = SETUP;								
-					else 							next_state = IDLE;
-				end
-			end 
-				
-			default: next_state = IDLE;
-		endcase
-	end : FSM_comb
-  //FlipFlop FSM
-	always_ff @(posedge apb.PCLK or negedge apb.PRESETn) begin
-		if (!apb.PRESETn) begin
-			current_state <= IDLE;
-			apb.PREADY	  <= 1'b0;
-		end else begin
-			current_state <= next_state;
-			case (next_state) 
-				ACCESS: apb.PREADY <= (current_state == SETUP) ? !wait_en : 1'b1;
-				default: apb.PREADY <= 1'b0;
-			endcase
-		end
-	end : FSM_ff
+		if (!apb.PSEL) 			current_state = IDLE;
+		else if (!apb.PENABLE)	current_state = SETUP;
+		else 					current_state = ACCESS;
+	end : 
+  //Flip-Flop FSM
+  	always_ff @(posedge apb.PCLK or negedge apb.PRESETn) begin
+  		if (!apb.PRESETn) 					
+  			apb.PREADY <= 1'b0;
+  		else if (current_state == SETUP)	
+  			apb.PREADY <= !wait_en;
+  		else if (current_state == ACCESS && !apb.PREADY)	
+  			apb.PREADY <= 1'b1; 
+  		else 								
+  			apb.PREADY <= 1'b0;
+  	end 
 //DATAPATH
 	always_ff @(posedge apb.PCLK or negedge apb.PRESETn) begin
 		if (!apb.PRESETn) begin
