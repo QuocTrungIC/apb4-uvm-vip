@@ -33,10 +33,8 @@ module apb_slave_mem#(
 			end 
 			ACCESS: begin
 				if (apb.PREADY) begin
-					if (!apb.PENABLE) begin
-						if (apb.PSEL) next_state = SETUP;
-						else		  next_state = IDLE;					
-					end 
+					if (!apb.PENABLE && apb.PSEL) 	next_state = SETUP;								
+					else 							next_state = IDLE;
 				end
 			end 
 				
@@ -59,6 +57,8 @@ module apb_slave_mem#(
 //DATAPATH
 	always_ff @(posedge apb.PCLK or negedge apb.PRESETn) begin
 		if (!apb.PRESETn) begin
+			for (int i = 0; i < 256; i++) 
+				mem[i] <= '0;
 			apb.PRDATA <= '0;
 		end else begin
 			if (wr_en) begin
