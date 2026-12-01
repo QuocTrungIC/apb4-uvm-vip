@@ -6,7 +6,7 @@ class apb_seq_item extends uvm_sequence_item;
 	rand bit [31:0]		addr;
 	rand apb_write_e	pwrite;
 	rand bit [3:0]		pstrb;
-	bit 				pslverr;
+	bit 			pslverr;
 //Constraint
   //Align Address Width
 	constraint addr_align {

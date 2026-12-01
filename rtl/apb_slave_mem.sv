@@ -24,7 +24,7 @@ module apb_slave_mem#(
 		if (!apb.PSEL) 			current_state = IDLE;
 		else if (!apb.PENABLE)	current_state = SETUP;
 		else 					current_state = ACCESS;
-	end : 
+	end 
   //Flip-Flop FSM
   	always_ff @(posedge apb.PCLK or negedge apb.PRESETn) begin
   		if (!apb.PRESETn) 					

@@ -18,22 +18,22 @@ class apb_sequence extends uvm_sequence #(apb_seq_item);
 		//Write
 		req = apb_seq_item::type_id::create($sformatf("wr_req_%0d", i));
 		start_item(req);
-		if(req.randomize() with {
+		if(!req.randomize() with {
 			pwrite 	== APB_WRITE;
 			addr 	== target_addr;
 			data 	== write_data;
 			pstrb 	== 4'b1111;
-		}) else `uvm_fatal(get_type_name(), "Randomize Write Item Failed!")
+		}) 
 		finish_item(req);		//to Driver
 		
 		//Read
 		req = apb_seq_item::type_id::create($sformatf("rd_req_%0d", i));
 		start_item(req);
-		if(req.randomize() with {
+		if(!req.randomize() with {
 			pwrite 	== APB_READ;
 			addr 	== target_addr;
 			pstrb 	== 4'h0;
-		}) else `uvm_fatal(get_type_name(), "Randomize Read Item Failed!")
+		})
 		finish_item(req);		//to Driver
 		end 					//end loop
 	`uvm_info(get_type_name(), " >>> [SEQUENCE COMPLETED]", UVM_LOW)

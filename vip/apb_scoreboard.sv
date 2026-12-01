@@ -70,5 +70,5 @@ class apb_scoreboard extends uvm_scoreboard;
 	  		end	  		
 	  	end 	
 	endfunction : check_transaction
-endmodule : apb_scoreboard
+endclass : apb_scoreboard
 `endif

@@ -7,6 +7,7 @@ module tb_top;
 	import apb_pkg::*;
 //Instantiation
 	logic PCLK;
+	logic wait_en;
   //Interface
   	apb_if #(32, 32) apb_slave (PCLK);
   //DUT
@@ -17,13 +18,13 @@ module tb_top;
   	bind apb_if apb_sva u_sva (
   		.PCLK 		(PCLK),
   		.PRESETn	(PRESETn),
- 		.PENABLE (PENABLE),
-     	.PWRITE  (PWRITE),
-     	.PWDATA  (PWDATA),
-     	.PADDR   (PADDR),
-     	.PSTRB   (PSTRB),
-     	.PREADY  (PREADY),
-     	.PSLVERR (PSLVERR)
+ 		.PENABLE 	(PENABLE),
+     	.PWRITE  	(PWRITE),
+     	.PWDATA  	(PWDATA),
+     	.PADDR   	(PADDR),
+     	.PSTRB   	(PSTRB),
+     	.PREADY  	(PREADY),
+     	.PSLVERR 	(PSLVERR)
   	);
 //Initial
 	initial begin
@@ -46,7 +47,7 @@ module tb_top;
 		$dumpfile("dump.vcd");
 		$dumpvars(0, tb_top);
 
-		uvm_config_db#(virtual apb_slave)::set(null, "*", "vif", apb_slave);
+		uvm_config_db#(virtual apb_if)::set(null, "*", "vif", apb_slave);
 		run_test("apb_test");
 	end
 endmodule : tb_top

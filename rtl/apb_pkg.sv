@@ -10,10 +10,10 @@ package apb_pkg;
 	} apb_write_e;
 	//State
 	typedef enum bit [1:0] {
-		IDLE 	= 2'b00;
-		SETUP 	= 2'b01;
-		ACCESS 	= 2'b10;
-	} apb_state_e
+		IDLE 	= 2'b00,
+		SETUP 	= 2'b01,
+		ACCESS 	= 2'b10
+	} apb_state_e;
 	`include "apb_seq_item.sv"
 	`include "apb_sequencer.sv"
 	`include "apb_driver.sv"

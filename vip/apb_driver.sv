@@ -17,9 +17,9 @@ class apb_driver extends uvm_driver #(apb_seq_item);
 //Run
 	virtual task run_phase(uvm_phase phase);
 	  //Config
-		vif.cb_drv.PSEL	<= 1'b0; 		//IDLE
-		vif.cb_drv.PENABLE <= 1'b0;
-		vif.cb_drv.PWRITE  <= 1'b0;
+		vif.cb_drv.PSEL		<= 1'b0; 		//IDLE
+		vif.cb_drv.PENABLE 	<= 1'b0;
+		vif.cb_drv.PWRITE  	<= 1'b0;
 		vif.cb_drv.PWDATA	<= '0;
 		vif.cb_drv.PADDR	<= '0;
 		vif.cb_drv.PSTRB	<= '0;
@@ -50,7 +50,7 @@ class apb_driver extends uvm_driver #(apb_seq_item);
 	  	end while(!vif.cb_drv.PREADY);
 	  //Read
 	  	if (item.pwrite == APB_READ)		item.data = vif.cb_drv.PRDATA;
-	  	item.PSLVERR = vif.cb_drv.PSLVERR;
+	  	item.pslverr = vif.cb_drv.PSLVERR;
 	  	`uvm_info(get_type_name(), 
 	  						$sformatf("[ACCESS DONE] CMD=%s | Addr=0x%08h | Data=0x%08h | PSLVERR=%0b",
 	  						                            (item.pwrite == APB_WRITE) ? "WRITE" : "READ ",
