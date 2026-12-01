@@ -23,7 +23,7 @@ class apb_sequence extends uvm_sequence #(apb_seq_item);
 			addr 	== target_addr;
 			data 	== write_data;
 			pstrb 	== 4'b1111;
-		}) 
+		}) `uvm_fatal(get_type_name(), "Randomize Write Item Failed!")
 		finish_item(req);		//to Driver
 		
 		//Read
@@ -33,7 +33,7 @@ class apb_sequence extends uvm_sequence #(apb_seq_item);
 			pwrite 	== APB_READ;
 			addr 	== target_addr;
 			pstrb 	== 4'h0;
-		})
+		})`uvm_fatal(get_type_name(), "Randomize Read Item Failed!")
 		finish_item(req);		//to Driver
 		end 					//end loop
 	`uvm_info(get_type_name(), " >>> [SEQUENCE COMPLETED]", UVM_LOW)
