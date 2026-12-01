@@ -1,10 +1,10 @@
 `ifndef APB_WRITE_READ_SEQ_SV
 `define APB_WRITE_READ_SEQ_SV
-class apb_seq extends uvm_sequence #(apb_seq_item);
+class apb_sequence extends uvm_sequence #(apb_seq_item);
 //Factory
-	`uvm_object_utils(apb_seq)
+	`uvm_object_utils(apb_sequence)
 //Constructor
-	function new(string name ="apb_write_read_seq");
+	function new(string name ="apb_sequence");
 		super.new(name);
 	endfunction : new
 //Task
@@ -38,5 +38,5 @@ class apb_seq extends uvm_sequence #(apb_seq_item);
 		end 					//end loop
 	`uvm_info(get_type_name(), " >>> [SEQUENCE COMPLETED]", UVM_LOW)
 	endtask : body
-endclass : apb_seq
+endclass : apb_sequence
 `endif
