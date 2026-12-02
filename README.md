@@ -80,25 +80,10 @@ Verified on **Synopsys VCS 2025.06** (`UVM 1.2`) with 500 constrained-random tra
 ### Waveform (EPWave)
 
 The capture below shows a write to `0x0000_00f0` (`dbeb_071a`, `PSTRB = f`), an immediate 0-wait-state readback from `0x0000_00f0` (`wait_en = 0`, returning `PRDATA = dbeb_071a`), and a 1-wait-state write to `0x0000_00f4` where `wait_en = 1` keeps `PREADY = 0` for one extra cycle before `wr_en` commits.
-
 https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/waveform/apb4_waveform.png
 
 ### Scoreboard and UVM summary
-
 https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/result/apb4_sim_passed.png
-
-```text
-UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard]  ===== SCOREBOARD REPORT =====
-UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard] Total Transactions     : 500
-UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard] Match Transactions     : 250
-UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard] Mismatch Transactions  : 0
-UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard] Write Transactions     : 250
-UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard] Read Transactions      : 250
-UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard]  ======>[PASSED]
-
-UVM_INFO : 1017 | UVM_WARNING : 0 | UVM_ERROR : 0 | UVM_FATAL : 0
-[apb_driver]  501 | [apb_monitor] 501
-```
 
 ## Debugging notes from bring-up
 
