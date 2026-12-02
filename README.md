@@ -5,7 +5,7 @@ This repository contains a 1KB AMBA APB4 slave memory written in SystemVerilog a
 
 `apb_tb_top` instantiates the parameterized interface `apb_if`, the DUT (`apb_slave_mem`), and the protocol monitor (`apb_sva`). Inside the UVM environment, `apb_agent` wraps `apb_sequencer`, `apb_driver`, and `apb_monitor`. Outgoing connections match each block's color across interface driving (`cb_drv`), `#1step` bus sampling (`cb_mon`), TLM analysis forwarding, and SVA observation.
 
-https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/architecture/apb4_uvm_architecture.html
+https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/architecture/apb4_uvm_architecture.png
 
 ## Repository structure
 
@@ -81,11 +81,11 @@ Verified on **Synopsys VCS 2025.06** (`UVM 1.2`) with 500 constrained-random tra
 
 The capture below shows a write to `0x0000_00f0` (`dbeb_071a`, `PSTRB = f`), an immediate 0-wait-state readback from `0x0000_00f0` (`wait_en = 0`, returning `PRDATA = dbeb_071a`), and a 1-wait-state write to `0x0000_00f4` where `wait_en = 1` keeps `PREADY = 0` for one extra cycle before `wr_en` commits.
 
-[![EPWave verification waveform](docs/evidence/waveform/apb4_waveform.png)](https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/waveform/Screenshot%202026-12-02%20204306.png)
+https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/waveform/apb4_waveform.png
 
 ### Scoreboard and UVM summary
 
-[![VCS UVM scoreboard pass log](docs/evidence/result/sim_passed.png)](https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/result/Screenshot%202026-12-02%20202923.png)
+https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/result/apb4_sim_passed.png
 
 ```text
 UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard]  ===== SCOREBOARD REPORT =====
