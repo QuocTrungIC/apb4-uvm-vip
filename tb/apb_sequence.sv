@@ -12,7 +12,7 @@ class apb_sequence extends uvm_sequence #(apb_seq_item);
 		bit [31:0] target_addr;
 		bit [31:0] write_data;
 		`uvm_info(get_type_name(), " >>> [SEQUENCE START] <<<", UVM_LOW);
-		for (int i = 0; i < 10; i++) begin
+		for (int i = 0; i < 250; i++) begin
 			target_addr = 32'h0000_0010 + (i * 4);
 			write_data 	= $urandom();
 		//Write
