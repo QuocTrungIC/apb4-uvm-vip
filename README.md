@@ -85,8 +85,6 @@ The capture below shows a write to `0x0000_00f0` (`dbeb_071a`, `PSTRB = f`), an 
 
 ### Scoreboard and UVM summary
 
-Full simulation log: [sim_passed.log](docs/evidence/result/sim_passed.log)
-
 [![VCS UVM scoreboard pass log](docs/evidence/result/sim_passed.png)](https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/result/Screenshot%202026-12-02%20202923.png)
 
 ```text
