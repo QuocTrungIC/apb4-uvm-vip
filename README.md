@@ -1,18 +1,11 @@
-[README_apb4_uvm_vip.md](https://github.com/user-attachments/files/35748550/README_apb4_uvm_vip.md)
-
 # AMBA APB4 slave memory and reusable UVM verification IP
-
-![Protocol](https://img.shields.io/badge/Protocol-AMBA%204%20APB-blue)
-![Methodology](https://img.shields.io/badge/Methodology-UVM%201.2%20%2B%20SVA-orange)
-![Simulator](https://img.shields.io/badge/Verified%20on-Synopsys%20VCS%202025.06-green)
-
 This repository contains a 1KB AMBA APB4 slave memory written in SystemVerilog and a modular UVM 1.2 verification IP (`vip/`) built around it. Hardware enum definitions (`rtl/apb_pkg.sv`) stay isolated from UVM (`tb/apb_tb_pkg.sv`), so the RTL compiles without testbench dependencies and the `vip/` directory can drop into upcoming register-bus and SoC verification projects in either active or passive mode.
 
 ## Architecture and UVM topology
 
 `apb_tb_top` instantiates the parameterized interface `apb_if`, the DUT (`apb_slave_mem`), and the protocol monitor (`apb_sva`). Inside the UVM environment, `apb_agent` wraps `apb_sequencer`, `apb_driver`, and `apb_monitor`. Outgoing connections match each block's color across interface driving (`cb_drv`), `#1step` bus sampling (`cb_mon`), TLM analysis forwarding, and SVA observation.
 
-![APB4 UVM testbench and slave memory architecture](docs/architecture/apb4_uvm_architecture.png)
+https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/architecture/apb4_uvm_architecture.html
 
 ## Repository structure
 
@@ -88,13 +81,13 @@ Verified on **Synopsys VCS 2025.06** (`UVM 1.2`) with 500 constrained-random tra
 
 The capture below shows a write to `0x0000_00f0` (`dbeb_071a`, `PSTRB = f`), an immediate 0-wait-state readback from `0x0000_00f0` (`wait_en = 0`, returning `PRDATA = dbeb_071a`), and a 1-wait-state write to `0x0000_00f4` where `wait_en = 1` keeps `PREADY = 0` for one extra cycle before `wr_en` commits.
 
-![EPWave verification waveform](docs/evidence/waveform/apb4_waveform.png)
+[![EPWave verification waveform](docs/evidence/waveform/apb4_waveform.png)](https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/waveform/Screenshot%202026-12-02%20204306.png)
 
 ### Scoreboard and UVM summary
 
 Full simulation log: [sim_passed.log](docs/evidence/result/sim_passed.log)
 
-![VCS UVM scoreboard pass log](docs/evidence/result/sim_passed.png)
+[![VCS UVM scoreboard pass log](docs/evidence/result/sim_passed.png)](https://github.com/QuocTrungIC/apb4-uvm-vip/blob/main/docs/evidence/result/Screenshot%202026-12-02%20202923.png)
 
 ```text
 UVM_INFO @ 17795000: uvm_test_top.env.scb [apb_scoreboard]  ===== SCOREBOARD REPORT =====
