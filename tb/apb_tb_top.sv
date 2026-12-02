@@ -18,6 +18,7 @@ module tb_top;
   	bind apb_if apb_sva u_sva (
   		.PCLK 		(PCLK),
   		.PRESETn	(PRESETn),
+  		.PSEL		(PSEL),
  		.PENABLE 	(PENABLE),
      	.PWRITE  	(PWRITE),
      	.PWDATA  	(PWDATA),
