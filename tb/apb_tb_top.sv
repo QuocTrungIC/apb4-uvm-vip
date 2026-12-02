@@ -15,17 +15,17 @@ module tb_top;
   		.apb 	(apb_slave.DUT)
   	);
   //Assertions
-  	bind apb_if apb_sva u_sva (
-  		.PCLK 		(PCLK),
-  		.PRESETn	(PRESETn),
-  		.PSEL		(PSEL),
- 		.PENABLE 	(PENABLE),
-     	.PWRITE  	(PWRITE),
-     	.PWDATA  	(PWDATA),
-     	.PADDR   	(PADDR),
-     	.PSTRB   	(PSTRB),
-     	.PREADY  	(PREADY),
-     	.PSLVERR 	(PSLVERR)
+  	apb_sva u_sva (
+  		.PCLK 		(apb_slave.PCLK),
+  		.PRESETn	(apb_slave.PRESETn),
+  		.PSEL		(apb_slave.PSEL),
+ 		.PENABLE 	(apb_slave.PENABLE),
+     	.PWRITE  	(apb_slave.PWRITE),
+     	.PWDATA  	(apb_slave.PWDATA),
+     	.PADDR   	(apb_slave.PADDR),
+     	.PSTRB   	(apb_slave.PSTRB),
+     	.PREADY  	(apb_slave.PREADY),
+     	.PSLVERR 	(apb_slave.PSLVERR)
   	);
 //Initial
 	initial begin
