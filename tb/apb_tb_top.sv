@@ -4,7 +4,7 @@
 module tb_top;
 	import uvm_pkg::*;
 	`include "uvm_macros.svh"
-	import apb_pkg::*;
+	import apb_tb_pkg::*;
 //Instantiation
 	logic PCLK;
 	logic wait_en;
