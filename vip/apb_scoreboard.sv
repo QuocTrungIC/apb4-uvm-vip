@@ -27,7 +27,7 @@ class apb_scoreboard extends uvm_scoreboard;
 			fifo.get(item);
 			check_transaction(item);
 		end
-	endfunction : run_phase
+	endtask : run_phase
 //Report
 	virtual function void report_phase(uvm_phase phase);
 		super.report_phase(phase);

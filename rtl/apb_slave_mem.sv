@@ -53,6 +53,6 @@ module apb_slave_mem#(
 				apb.PRDATA <= mem[apb.PADDR[9:2]];
 			end
 		end
-	end : Datapath
+	end 
 			
 endmodule : apb_slave_mem
