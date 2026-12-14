@@ -12,7 +12,8 @@ module tb_top;
   	apb_if #(32, 32) apb_slave (PCLK);
   //DUT
   	apb_slave_mem dut (
-  		.apb 	(apb_slave.DUT)
+  		.apb 		(apb_slave.DUT),
+  		.wait_en	(wait_en)
   	);
   //Assertions
   	apb_sva u_sva (
