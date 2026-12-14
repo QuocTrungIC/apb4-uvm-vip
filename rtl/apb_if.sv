@@ -14,24 +14,25 @@ interface apb_if #(
 	logic [DATA_WIDTH-1:0] 	PWDATA;
 	logic [DATA_WIDTH-1:0] 	PRDATA;
 	logic [STRB_WIDTH-1:0] 	PSTRB;
+	logic [2:0]				PPROT;
 	logic					PSLVERR;
 //Clocking Block for testbench
   //Master
 	clocking cb_drv @(posedge PCLK);
 		default input #1ns output #1ns;
-		output PSEL, PENABLE, PWRITE, PADDR, PWDATA, PSTRB;
+		output PSEL, PENABLE, PWRITE, PADDR, PWDATA, PSTRB, PPROT;
 		input  PREADY, PRDATA, PSLVERR;
 	endclocking 
   //Monitor
   	clocking cb_mon @(posedge PCLK);
   		default input #1step;
   		input  PSEL, PENABLE, PWRITE,  PADDR, PWDATA, 
-  		  			  PSTRB, PREADY, PRDATA, PSLVERR;
+  		  			  PSTRB, PREADY, PRDATA, PPROT, PSLVERR;
   	endclocking 
 //MODPORT
   //DUT
 	modport DUT (
-		input	PCLK, PRESETn, PSEL, PENABLE, PWRITE,  PADDR, PWDATA, PSTRB,
+		input	PCLK, PRESETn, PSEL, PENABLE, PWRITE,  PADDR, PWDATA, PSTRB, PPROT,
 		output	PREADY, PRDATA, PSLVERR
 	);
   //Driver
