@@ -32,7 +32,7 @@ module apb_sva #(
   //4. When in Access phase, PSLVERR mustn't rise
   	property  p_no_early_error;
   	  	@(posedge PCLK) disable iff (!PRESETn)
-  	  	!(PSEL && PENABLE && !PREADY) |-> !(PSLVERR);
+  	  	!(PSEL && PENABLE && PREADY) |-> !(PSLVERR);
   	endproperty
 //Assert
 	a_setup_to_access: assert property (p_setup_to_access)
