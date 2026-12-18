@@ -25,6 +25,7 @@ module tb_top;
      	.PWDATA  	(apb_slave.PWDATA),
      	.PADDR   	(apb_slave.PADDR),
      	.PSTRB   	(apb_slave.PSTRB),
+     	.PPROT   	(apb_slave.PPROT),
      	.PREADY  	(apb_slave.PREADY),
      	.PSLVERR 	(apb_slave.PSLVERR)
   	);
