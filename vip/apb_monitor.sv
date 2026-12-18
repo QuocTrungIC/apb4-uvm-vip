@@ -33,12 +33,13 @@ class apb_monitor extends uvm_monitor;
 				item.data		= vif.cb_mon.PWRITE ? vif.cb_mon.PWDATA : vif.cb_mon.PRDATA;
 				item.addr		= vif.cb_mon.PADDR;
 				item.pstrb		= vif.cb_mon.PSTRB;
+				item.pprot		= vif.cb_mon.PPROT;
 				item.pslverr	= vif.cb_mon.PSLVERR;
 				//-------------------------------------------------------------
 				`uvm_info(get_type_name(),
-										$sformatf("[MONITOR COLLECTED #%02d] CMD=%s | Addr=0x%08h | Data=0x%08h | PSTRB=0x%01h | PSLVERR=%0b",
+										$sformatf("[MONITOR COLLECTED #%02d] CMD=%s | Addr=0x%08h | Data=0x%08h | Strobe=0x%01h | Protect=0x%0h|PSLVERR=%0b",
 												                      item_collected, (item.pwrite == APB_WRITE) ? "WRITE" : "READ ",
-												                                    item.addr, item.data, item.pstrb, item.pslverr), UVM_LOW)
+												                                    item.addr, item.data, item.pstrb, item.pprot,item.pslverr), UVM_LOW)
 				//Broadcast
 				item_collected_port.write(item);    
 			end
