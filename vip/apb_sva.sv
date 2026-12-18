@@ -17,7 +17,7 @@ module apb_sva #(
   //1. Setup phase
   	property p_setup_to_access;
   		@(posedge PCLK) disable iff (!PRESETn)
-  		((PSEL && !PENABLE) |=> (PSEL && PENABLE);
+  		(PSEL && !PENABLE) |=> (PSEL && PENABLE);
   	endproperty
   //2. In Access phase: PWRITE, PWDATA, PADDR, PSTRB don't change
 	property p_stable_access;
@@ -27,12 +27,12 @@ module apb_sva #(
   //3. Checking the PSLVERR in the last Access phase
   	property  p_pslverr_check;
   		@(posedge PCLK) disable iff (!PRESETn)
-  		!(PSEL && PENABLE && PREADY) |-> PSLVERR == ((PADDR >= SECURE_BASE) && PPROT[1] == 1'b1);
+  		(PSEL && PENABLE && PREADY) |-> PSLVERR == ((PADDR >= SECURE_BASE) && PPROT[1] == 1'b1);
   	endproperty
   //4. When in Access phase, PSLVERR mustn't rise
   	property  p_no_early_error;
   	  	@(posedge PCLK) disable iff (!PRESETn)
-  	  	(PSEL && PENABLE && !PREADY) |-> !(PSLVERR);
+  	  	!(PSEL && PENABLE && !PREADY) |-> !(PSLVERR);
   	endproperty
 //Assert
 	a_setup_to_access: assert property (p_setup_to_access)
