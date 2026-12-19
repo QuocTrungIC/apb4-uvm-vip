@@ -31,11 +31,11 @@ apb4-uvm-vip/
 │   ├── apb_driver.sv              # Back-to-back driver using try_next_item and cb_drv
 │   ├── apb_monitor.sv             # Passive cb_mon observer capturing PSTRB, PPROT, PSLVERR
 │   ├── apb_agent.sv               # Configurable UVM_ACTIVE / UVM_PASSIVE agent
-│   ├── apb_scoreboard.sv          # Sparse reference memory, byte-lane masking, PSLVERR checks
 │   └── apb_sva.sv                 # Protocol, security, PSLVERR timing assertions, cover properties
 ├── tb/
 │   ├── apb_tb_pkg.sv              # Testbench package importing uvm_pkg and apb_pkg
 │   ├── apb_sequence.sv            # byte_strb (60), scr_zone (40), and wr_rd (400) = 500 transfers
+│   ├── apb_scoreboard.sv          # Sparse reference memory, byte-lane masking, PSLVERR checks            
 │   ├── apb_environment.sv         # Connects apb_agent.ap to apb_scoreboard.fifo.analysis_export
 │   ├── apb_test.sv                # Prints topology and runs apb_sequence with 50ns drain time
 │   └── apb_tb_top.sv              # 100 MHz clock, reset, random wait_en, DUT, apb_sva, run_test
