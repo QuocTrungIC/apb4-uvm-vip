@@ -22,7 +22,7 @@ module apb_sva #(
   //2. In Access phase: PWRITE, PWDATA, PADDR, PSTRB don't change
 	property p_stable_access;
 		@(posedge PCLK) disable iff (!PRESETn)
-		(PSEL && PENABLE) |-> ($stable(PWRITE) && $stable(PADDR) && $stable(PWDATA) && $stable(PSTRB) && $stable(PPROT));
+		(PSEL && PENABLE) |-> ($stable(PSEL) && $stable(PWRITE) && $stable(PADDR) && $stable(PWDATA) && $stable(PSTRB) && $stable(PPROT));
 	endproperty
   //3. Checking the PSLVERR in the last Access phase
   	property  p_pslverr_check;
@@ -33,6 +33,11 @@ module apb_sva #(
   	property  p_no_early_error;
   	  	@(posedge PCLK) disable iff (!PRESETn)
   	  	!(PSEL && PENABLE && PREADY) |-> !(PSLVERR);
+  	endproperty
+  //5. When slave want to read, strobe has to drop to '0
+  	property p_rd_strobe;
+  		@(posedge PCLK) disable iff (!PRESETn)
+  		(PWRITE == APB_READ) |-> PSTRB == 4'b0000;
   	endproperty
 //Assert
 	a_setup_to_access: assert property (p_setup_to_access)
@@ -45,7 +50,10 @@ module apb_sva #(
 	 				else $error("[SVA ERROR] - PSLVERR doesn't rise up in the last Access phase with condition");
 
 	a_no_early_error: assert property (p_no_early_error)
-		 			else $error("[SVA ERROR] - PSLVERR rise up in Access phase");	 				
+		 			else $error("[SVA ERROR] - PSLVERR rise up in Access phase");
+
+	a_rd_strobe: assert property (p_rd_strobe)
+		 			else $error("[SVA ERROR] - When Slave read the data, PSTRB doesn't drop to 4'b0000");	 				
 //Cover
   //1. Write & Read
 	c_apb_write: cover property(
