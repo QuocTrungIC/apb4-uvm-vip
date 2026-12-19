@@ -17,7 +17,7 @@ This repository contains a 1KB AMBA APB4 slave memory written in SystemVerilog a
 
 `apb_tb_top` instantiates the parameterized interface `apb_if`, the DUT (`apb_slave_mem`), and the protocol checker (`apb_sva`). Inside the UVM environment, `apb_agent` wraps `apb_sequencer`, `apb_driver`, and `apb_monitor`. Outgoing connections match each block's color across interface driving (`cb_drv`), `#1step` bus sampling (`cb_mon`), TLM analysis forwarding, and SVA observation.
 
-![APB4 TrustZone and byte-strobe architecture](docs/architecture/apb4_uvm_architecture.png)
+![APB4 TrustZone and byte-strobe architecture](docs/architecture/apb4_trustzone_architecture.png)
 
 ```text
 apb4-uvm-vip/
@@ -102,11 +102,11 @@ Verified on **Synopsys VCS 2025.06-SP1** (`UVM 1.2`).
 
 The capture below shows continuous back-to-back transfers (`PSEL` stays high) with 1-wait-state stalls when `wait_en = 1`. At `0x0000_00a8`, base write `4544_cade` (`PSTRB = f`) followed by overwrite `888e_bba7` (`PSTRB = 1`) reads back `4544_caa7`. At `0x0000_00a4`, base write `7b36_2ba7` (`PSTRB = f`) followed by overwrite `2906_e3f1` (`PSTRB = 3`) reads back `7b36_e3f1`.
 
-![EPWave verification waveform](docs/evidence/waveform/apb4_waveform.png)
+![EPWave verification waveform](docs/evidence/waveform/apb4_trustzone_waveform.png)
 
 ### Scoreboard and UVM summary
 
-![VCS UVM scoreboard pass log](docs/evidence/result/apb4_sim_passed.png)
+![VCS UVM scoreboard pass log](docs/evidence/result/apb4_trustzone_sim_passed.png)
 
 ```text
 UVM_INFO @ 12725000: uvm_test_top.env.scb [apb_scoreboard]  ===== SCOREBOARD REPORT =====
