@@ -2,22 +2,24 @@
 import apb_pkg::*;
 
 module apb_slave_mem#(
-	parameter DATA_WIDTH = 32,
-	parameter ADDR_WIDTH = 32,
-	parameter STRB_WIDTH = DATA_WIDTH / 8
+	parameter DATA_WIDTH  = 32,
+	parameter ADDR_WIDTH  = 32,
+	parameter STRB_WIDTH  = DATA_WIDTH / 8,
+	parameter SECURE_BASE = 32'h0000_0200
 )(
 	apb_if.DUT 			apb,
   //Internal
   	input  logic 		wait_en, 
+  	output logic 		sec_violation,
 	output logic 		wr_en, rd_en,
 	output apb_state_e 	current_state
 );
-  	apb_state_e 		next_state;
   	logic [DATA_WIDTH-1:0] mem [0:255];
 //-----------------------------------------------------------------------------
-	assign apb.PSLVERR = 1'b0;		//In this exercise, this circuit don't care about Flag Slave Error
-	assign wr_en = apb.PWRITE && apb.PREADY && (current_state == ACCESS);
+	assign sec_violation = (apb.PADDR >= SECURE_BASE) && (apb.PPROT[1] == 1'b1) && (current_state != IDLE);
+	assign wr_en = !sec_violation && apb.PWRITE && apb.PREADY && (current_state == ACCESS);
 	assign rd_en = (!apb.PWRITE)  && (current_state == SETUP);
+	assign apb.PSLVERR = apb.PREADY && sec_violation && (current_state == ACCESS);
 //FSM
   //Combinational FSM
 	always_comb begin
@@ -50,7 +52,8 @@ module apb_slave_mem#(
 					end
 				end
 			end else if (rd_en) begin
-				apb.PRDATA <= mem[apb.PADDR[9:2]];
+				if (!sec_violation) apb.PRDATA <= mem[apb.PADDR[9:2]];
+				else 				apb.PRDATA <= '0;				
 			end
 		end
 	end 
