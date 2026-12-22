@@ -17,7 +17,7 @@ class apb_seq_item extends uvm_sequence_item;
   //Strobe mode
   	constraint strb_wr_rd {
   		if (pwrite == APB_WRITE) 
-  			pstrb inside {4'b0001, 4'b0011, 4'b1111};
+  			soft pstrb inside {4'b0001, 4'b0011, 4'b1111};
   		else pstrb == 4'b0000;
   	}
   //Secure
