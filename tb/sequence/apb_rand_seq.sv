@@ -10,7 +10,7 @@ class apb_rand_seq extends apb_sequence;
 	virtual task body();
 		bit [31:0] addr_target;
 		bit [31:0] data_target;
-	  	for (int i = 0; i < 100; i++) begin
+	  	for (int i = 0; i < 200; i++) begin
 	  		addr_target = 32'h0000_0010 + (i * 4);
 	  		data_target = $urandom();
 	  	  //Write
