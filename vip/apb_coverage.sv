@@ -5,6 +5,7 @@ class apb_coverage extends uvm_subscriber #(apb_seq_item);
 
 	apb_seq_item	item;
 //Covergroup
+	option_per_instance = 1;
   //Functional Covergroup
 	covergroup apb_cg;
 		cp_pwrite : coverpoint item.pwrite {
