@@ -1,8 +1,6 @@
 `ifndef APB_SVA_SV
 `define APB_SVA_SV
-module apb_sva #(
-	parameter SECURE_BASE = 32'h0000_0200
-) (
+module apb_sva (
 	input logic 		PCLK, PRESETn,
 	input logic 		PSEL, PENABLE,
 	input logic			PWRITE,
@@ -11,7 +9,9 @@ module apb_sva #(
 	input logic	[3:0]	PSTRB,
 	input logic	[2:0]	PPROT,
 	input logic			PREADY,
-	input logic			PSLVERR
+	input logic			PSLVERR,
+	input logic			tz_en,
+	input logic	[31:0]	sec_base_addr
 );
 //Property
   //1. Setup phase
@@ -27,7 +27,9 @@ module apb_sva #(
   //3. Checking the PSLVERR in the last Access phase
   	property  p_pslverr_check;
   		@(posedge PCLK) disable iff (!PRESETn)
-  		(PSEL && PENABLE && PREADY) |-> PSLVERR == ((PADDR >= SECURE_BASE) && PPROT[1] == 1'b1);
+  		(PSEL && PENABLE && PREADY) |-> PSLVERR == (((PADDR <= 32'h0000_000F) || (tz_en && (PADDR >= sec_base_addr))) 
+  													&& (PPROT[1] == 1'b1));
+  													
   	endproperty
   //4. When in Access phase, PSLVERR mustn't rise
   	property  p_no_early_error;
@@ -37,7 +39,7 @@ module apb_sva #(
   //5. When slave want to read, strobe has to drop to '0
   	property p_rd_strobe;
   		@(posedge PCLK) disable iff (!PRESETn)
-  		(PWRITE == APB_READ) |-> PSTRB == 4'b0000;
+  		(PSEL && !PWRITE) |-> (PSTRB == 4'b0000);
   	endproperty
 //Assert
 	a_setup_to_access: assert property (p_setup_to_access)
@@ -65,7 +67,12 @@ module apb_sva #(
 		@(posedge PCLK) disable iff (!PRESETn)
 		(PSEL && PENABLE && !PWRITE && PREADY)
 	);
-  //2. Strobe Write
+  //2. Back to Back (B2B)
+  	c_back_to_back: cover property(
+  		@(posedge PCLK) disable iff (!PRESETn)
+  		(PSEL && PENABLE && PREADY) ##1 (PSEL && !PENABLE)
+  	);
+  //3. Strobe Write
 	c_strb_onebit: cover property(
 		@(posedge PCLK) disable iff (!PRESETn)
 		(PSEL && PENABLE && PREADY && PWRITE && (PSTRB == 4'b0001))
@@ -80,15 +87,21 @@ module apb_sva #(
 		@(posedge PCLK) disable iff (!PRESETn)
 		(PSEL && PENABLE && PREADY && PWRITE && (PSTRB == 4'b1111))
 	);
-  //3. Secure
+  //4. Secure
   	c_scr_block: cover property(
   		@(posedge PCLK) disable iff (!PRESETn)
   		(PSEL && PENABLE && PREADY && PSLVERR)
   	);
-  //4. Back to Back (B2B)
-  	c_back_to_back: cover property(
+  //5. CSR Bank
+  	c_csr_area: cover property(
   		@(posedge PCLK) disable iff (!PRESETn)
-  		(PSEL && PENABLE && PREADY) ##1 (PSEL && !PENABLE)
+  		(PSEL && PENABLE && PREADY && PWRITE && (PADDR <= 32'h0000_000F))
+  	);
+
+  	c_crtl_err: cover property(
+  		@(posedge PCLK) disable iff (!PRESETn)
+  		(PSEL && PENABLE && PREADY && PWRITE 
+  		&& !tz_en && (PADDR <= 32'h0000_000F) && PSLVERR)
   	);
 endmodule : apb_sva
 `endif
