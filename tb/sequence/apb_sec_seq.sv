@@ -4,7 +4,7 @@ class apb_sec_seq extends apb_sequence;
 	`uvm_object_utils(apb_sec_seq)
 //Cosntructor
 	function new (string name = "apb_sec_seq");
-		super.build(name);
+		super.new(name);
 	endfunction : new
 //Task
 	virtual task body();
@@ -15,7 +15,7 @@ class apb_sec_seq extends apb_sequence;
 			start_item(req);
 			if (!req.randomize() with{
 				pwrite		== APB_WRITE;
-				addr 		== 32'h0000_0200;
+				addr 		>= 32'h0000_0200;
 				pprot[1]	== 1'b0;
 				pstrb		== 4'b1111;
 			}) `uvm_fatal(get_type_name(), "[SECURE WRITE] | Randomize Item unsuccessfull");
