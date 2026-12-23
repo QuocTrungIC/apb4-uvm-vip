@@ -5,7 +5,7 @@ class apb_reg_adapter extends uvm_reg_adapter;
 //Constructer
 	function new (string name = "apb_reg_adapter");
 		super.new(name);
-		supports_byte_en = 0;
+		supports_byte_enable = 0;
 		provides_responses = 0;
 	endfunction : new
 //Reg2bus: Reg_block -> Adapter
