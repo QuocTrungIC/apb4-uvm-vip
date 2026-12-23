@@ -129,21 +129,6 @@ The capture below shows continuous back-to-back transfers (`PSEL = 1`) with rand
 
 ![VCS UVM 905 transactions pass log with 96.43% functional coverage](docs/evidence/result/apb4_csr_ral_sim_passed.png)
 
-```text
-UVM_INFO @ 22935000: uvm_test_top.env.cov [apb_coverage] Functional Coverage : 96.43%
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard]  ===== SCOREBOARD REPORT =====
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard] Total Transactions       : 905
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard] Match Transactions       : 448
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard] Mismatch Transactions    : 0
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard] Write Transactions       : 457
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard] Read Transactions        : 448
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard] Slave Error Transactions : 0
-UVM_INFO @ 22935000: uvm_test_top.env.scb [apb_scoreboard]  ======>[PASSED]
-
-UVM_INFO : 1840 | UVM_WARNING : 0 | UVM_ERROR : 0 | UVM_FATAL : 0
-[apb_driver] 906 | [apb_monitor] 906 | [apb_ral_seq] 8 | [uvm_reg_bit_bash_seq] 4
-```
-
 ## Debugging notes from bring-up
 
 Four issues came up while bringing up `v2.0`:
