@@ -25,10 +25,10 @@ class apb_sequence extends uvm_sequence #(apb_seq_item);
 		req = apb_seq_item::type_id::create("req");
 		start_item(req);
 		if (!req.randomize() with {
-			pwrite  == APB_READ;
-			addr 	== base_addr;
-			pprot	== base_pprot_ns;
-		}) `uvm_fatal(get_tyoe_name(), "[APB Sequence - Read] | Randomize item unsuccessfull")
+			pwrite  	== APB_READ;
+			addr 		== base_addr;
+			pprot[1]	== base_pprot_ns;
+		}) `uvm_fatal(get_type_name(), "[APB Sequence - Read] | Randomize item unsuccessfull")
 		finish_item(req);
 	endtask : read_tx
 
