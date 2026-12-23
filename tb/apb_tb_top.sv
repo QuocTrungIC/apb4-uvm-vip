@@ -27,7 +27,9 @@ module tb_top;
      	.PSTRB   	(apb_slave.PSTRB),
      	.PPROT   	(apb_slave.PPROT),
      	.PREADY  	(apb_slave.PREADY),
-     	.PSLVERR 	(apb_slave.PSLVERR)
+     	.PSLVERR 	(apb_slave.PSLVERR),
+     	.tz_en		(dut.tz_en),
+     	.sec_base_addr ({22'd0, dut.sec_base_q, 2'b00})
   	);
 //Initial
 	initial begin
