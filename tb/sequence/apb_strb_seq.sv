@@ -11,18 +11,18 @@ class apb_strb_seq extends apb_sequence;
 		bit [31:0] addr_target;
 		for (int i = 0; i < 10; i++) begin
 		  //Write
-			req = apb_seq_item::type_id::create($formatf("wr_req_%0d", i));
+			req = apb_seq_item::type_id::create($sformatf("wr_req_%0d", i));
 			start_item(req);
 			if (!req.randomize() with{
 				pwrite 		== APB_WRITE;
-				addr 		== 32'h0000_0200;
+				addr 		>= 32'h0000_0200;
 				pprot[1]	== 1'b0;
 				pstrb		== 4'b1111;
 			}) `uvm_fatal(get_type_name(), "[APB STROBE - WRITE] | Randomize Item unsucessfull")
 			addr_target = req.addr;
 			finish_item(req);
 		  //Overwrite
-			req = apb_seq_item::type_id::create($formatf("ov_wr_req_%0d", i));
+			req = apb_seq_item::type_id::create($sformatf("ov_wr_req_%0d", i));
 			start_item(req);
 			if (!req.randomize() with{
 				pwrite 		== APB_WRITE;
@@ -31,7 +31,7 @@ class apb_strb_seq extends apb_sequence;
 			}) `uvm_fatal(get_type_name(), "[APB STROBE - OVER WRITE] | Randomize Item unsucessfull")
 			finish_item(req);
 		  //Read
-			req = apb_seq_item::type_id::create($formatf("rd_req_%0d", i));
+			req = apb_seq_item::type_id::create($sformatf("rd_req_%0d", i));
 			start_item(req);
 			if (!req.randomize() with{
 				pwrite 		== APB_READ;
