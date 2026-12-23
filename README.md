@@ -123,11 +123,11 @@ On EDA Playground, paste `rtl/apb_pkg.sv`, `rtl/apb_if.sv`, and `rtl/apb_slave_m
 
 The capture below shows continuous back-to-back transfers (`PSEL = 1`) with randomized `wait_en` stalls. `sec_base_q` updates from `8'h80` (`0x200`) to `8'h40` (`0x100`) and back to `8'h80`; a write of `32'hdead_beef` to `ERR_ADDR` (`0x0000_000c`) is ignored and reads back `32'h0000_0000`; and `tz_en` clears to `0` on `ctrl.update()` before returning to `1` during cleanup.
 
-![EPWave CSR and RAL verification waveform](docs/evidence/waveform/apb4_csr_waveform.png)
+![EPWave CSR and RAL verification waveform](docs/evidence/waveform/apb4_csr_ral_waveform.png)
 
 ### Scoreboard, coverage, and UVM summary
 
-![VCS UVM 905 transactions pass log with 96.43% functional coverage](docs/evidence/result/apb4_csr_sim_passed.png)
+![VCS UVM 905 transactions pass log with 96.43% functional coverage](docs/evidence/result/apb4_csr_ral_sim_passed.png)
 
 ```text
 UVM_INFO @ 22935000: uvm_test_top.env.cov [apb_coverage] Functional Coverage : 96.43%
